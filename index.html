@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>水运仪象台</title>
+<meta name="description" content="北宋水运仪象台的可交互三维重建。依《新仪象法要》逐件建模，照你的本地时间走时，可去壁、开顶、拆解。">
+<meta property="og:title" content="水运仪象台"><meta property="og:description" content="北宋水运仪象台的可交互三维重建。依《新仪象法要》逐件建模，照你的本地时间走时，可去壁、开顶、拆解。"><meta property="og:type" content="website"><meta property="og:image" content="https://xikaiw362-lang.github.io/shuiyun-yixiangtai/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2312333a%27/%3E%3Cg fill=%27none%27 stroke=%27%23d99a5b%27 stroke-width=%272%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27/%3E%3Cpath d=%27M16 5v22M5 16h22M8.200 8.200l15.600 15.600M23.800 8.200L8.200 23.800%27/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.__brush = new Promise(r => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Yuji+Mai&display=swap"; l.onload = l.onerror = r; document.head.append(l); setTimeout(r, 6000); });</script>
+<script>{ const d = new Date(), h = d.getHours() + d.getMinutes() / 60; if (h < 6.4 || h > 17.7) document.documentElement.classList.add("night"); }</script>
+<link rel="stylesheet" href="css/leaf.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="水运仪象台三维模型，可拖动旋转"></canvas>
+<svg id="wires" aria-hidden="true"></svg>
+<div id="tags"></div>
+
+<nav id="spine" aria-label="章节">
+  <svg class="tail" viewBox="0 0 40 22" aria-hidden="true"><path d="M0 0H40V22L20 9 0 22Z"/></svg>
+  <a href="#cover" title="卷首">首</a><a href="#wheel" title="樞輪">樞</a><a href="#escapement" title="天衡">衡</a><a href="#pavilion" title="木閣">閣</a><a href="#globe" title="渾象">象</a><a href="#armillary" title="渾儀">儀</a><a href="#exploded" title="全圖">全</a><a href="#colophon" title="跋">跋</a>
+  <svg class="tail low" viewBox="0 0 40 22" aria-hidden="true"><path d="M0 22H40V0L20 13 0 0Z"/></svg>
+</nav>
+
+<main>
+  <section id="cover">
+    <header class="title">
+      <h1>水運儀象臺</h1>
+      <div class="lede">
+        <p>元祐三年十二月，苏颂与韩公廉在汴京造成此台的大木样。一池水推动一只轮，一只轮带动浑仪、浑象，和一百六十二个报时的木人。</p>
+        <p>这里照《新仪象法要》所记尺寸逐件重建。它正按你的时间走。</p>
+      </div>
+    </header>
+  </section>
+
+  <section id="wheel">
+    <article class="leaf">
+      <h2>樞輪</h2>
+      <p>枢轮径一丈一尺，双轮七十二辐，夹着三十六只受水壶。水经渴乌注满一壶，轮便转过一格。</p>
+      <p>昼夜百刻，按一刻一周推算，每格二十四秒。眼前以八倍速演示。</p>
+      <p class="note">樞輪直徑一丈一尺，以七十二輻雙植於一轂，為三十六洪。</p>
+    </article>
+  </section>
+
+  <section id="escapement">
+    <article class="leaf">
+      <h2>天衡</h2>
+      <ol id="steps">
+        <li><b>水注</b>水入壶中，格叉托住壶底</li>
+        <li><b>壺墜</b>水满壶重，压下格叉</li>
+        <li><b>舌動</b>壶侧铁拨击中关舌</li>
+        <li><b>衡起</b>天条一掣，天关与左天锁抬起</li>
+        <li><b>輪轉</b>枢轮放过一辐</li>
+        <li><b>鎖落</b>关锁复合，右天锁防其倒转</li>
+      </ol>
+      <p>水流是连续的，轮却一格一格地走。让连续变为可数的装置，后世称作擒纵器。</p>
+    </article>
+  </section>
+
+  <section id="pavilion">
+    <article class="leaf">
+      <h2>木閣</h2>
+      <p>五层木阁，一百六十二个木人。上层左门摇铃报时初，右门扣钟报时正，中门击鼓报刻。</p>
+      <p>其下两层执牌出门，一报时，一报刻。再下击钲报更。最底一层报夜漏，随季节伸缩，今夜长<span id="night">六十</span>刻。</p>
+      <p class="live">門中牌示　<b id="plate">申初二刻</b></p>
+    </article>
+  </section>
+
+  <section id="globe">
+    <article class="leaf">
+      <h2>渾象</h2>
+      <p>一球星空，半出柜上，半隐柜下，与天同转。<span class="wide">球上嵌星一千二百八十三颗，朱珠是今日的太阳。</span></p>
+      <p><span class="wide">苏颂记下了当年的二至二分所在。</span>把今天的星位按岁差退回元祐三年，与苏颂所测相差不过一度：</p>
+      <table>
+        <thead><tr><td></td><th scope="col">蘇頌所記</th><th scope="col">推算當年</th><th scope="col">推算今年</th></tr></thead>
+        <tbody id="solstice"></tbody>
+      </table>
+      <div class="toggle" role="group" aria-label="星位历元"><button id="ep-now" aria-pressed="true">今年星位</button><button id="ep-song" aria-pressed="false">元祐三年</button></div>
+    </article>
+  </section>
+
+  <section id="armillary">
+    <article class="leaf">
+      <h2>渾儀</h2>
+      <p>观测时，板屋逐块揭去。外重六合仪不动，定天地四方。中重三辰仪由水力推动，随天旋转。内重四游仪夹着望筒，供人手持窥天。</p>
+      <p>此处望筒白天跟着太阳，入夜转向正过中天的宿：<b id="aim">日</b>。</p>
+      <p class="note">今因元豐制作，為曲抱之勢，使人立其下，便於窺測。</p>
+    </article>
+  </section>
+
+  <section id="exploded">
+    <article class="leaf">
+      <h2>全圖</h2>
+      <p>拆开来看。这座模型由<span id="count">两万余</span>个构件组成，没有外部模型文件，全部在你的浏览器里现场生成。</p>
+      <p>点按部件名，可读原典。</p>
+    </article>
+  </section>
+
+  <section id="colophon">
+    <div class="after">
+      <h2>跋</h2>
+      <div class="cols">
+        <div>
+          <p>靖康之变，汴京陷落，此台被拆运燕京，后来不知所终。苏颂留下的《新仪象法要》却传了下来：每只轮的径、每只壶的深浅、每个木人穿什么颜色的衣服，都写在里面。今人的复原，都从这本书开始。</p>
+          <p>页面到此为止，台还在走。拖动可以旋转，拖下方的漏箭可以改时辰，也可以去壁、开顶、拆解，看它里面怎样动。</p>
+        </div>
+        <div>
+          <h3>依原典</h3>
+          <p>枢轮、天柱、诸壶、机轮、浑象、浑仪各环与龙柱、鳌云、水趺的尺寸；六百牙、四百七十八牙等齿数；木人的数目、衣色与报时次序；擒纵各件的动作先后。</p>
+          <h3>为推算或取舍</h3>
+          <p>枢轮每刻一周，是由刻数反推。受水壶取可翻落的“翻斗”式，学界另有“定斗”一说。台身高宽、屋顶、彩画与瓦色原典不详，参照通行复原并有发挥。水盘是本页所加。</p>
+        </div>
+        <div>
+          <h3>出处</h3>
+          <ul>
+            <li><a href="https://zh.wikisource.org/wiki/新儀象法要_(四庫全書本)/卷下">《新仪象法要》四库全书本</a>，维基文库</li>
+            <li><a href="https://www.tsinghua.edu.cn/info/1182/111054.htm">清华大学：水运仪象台复原</a>，台高宽与存佚</li>
+            <li><a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>，星位与传统星官连线，BSD-3</li>
+            <li>JPL 近似轨道根数，日月五星位置</li>
+            <li>three.js，三维绘制</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="bar">
+  <div id="now" aria-live="off"><b id="sc">　　　　</b><span id="hm"></span></div>
+  <div id="rule" role="slider" tabindex="0" aria-label="时辰" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"><canvas id="scale"></canvas><i id="arrow"></i></div>
+  <div id="tools"><button id="b-live" title="回到你的本地时间">此刻</button><button id="b-wall" aria-pressed="false" title="隐去板壁，看机械">去壁</button><button id="b-roof" aria-pressed="false" title="揭去板屋，看浑仪">开顶</button><button id="b-ex" aria-pressed="false" title="拆开全台">拆解</button><button id="b-snd" aria-pressed="false" title="水声、轮声与钟鼓">声音</button></div>
+</div>
+<aside id="card" hidden><button id="card-x" aria-label="关闭">×</button><h3></h3><p class="dim"></p><blockquote></blockquote><p class="gloss"></p></aside>
+<div id="load" role="status"><i></i><span>生成构件</span></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
